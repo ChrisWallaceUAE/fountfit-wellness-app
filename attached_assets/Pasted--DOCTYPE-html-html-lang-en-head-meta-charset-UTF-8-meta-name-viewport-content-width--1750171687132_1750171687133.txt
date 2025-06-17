@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCore Health</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  body{font-family:'Inter',sans-serif;}
+  /* Animations */
+  @keyframes pop{0%{opacity:0;transform:scale(.9)}100%{opacity:1;transform:scale(1)}}
+  .animate-pop{animation:pop .5s cubic-bezier(.4,0,.2,1) forwards;animation-delay:var(--d,0ms)}
+  @keyframes slide{0%{opacity:0;transform:translateY(2rem)}100%{opacity:1;transform:translateY(0)}}
+  .animate-slide{animation:slide .6s cubic-bezier(.4,0,.2,1) forwards;animation-delay:var(--d,0ms)}
+  /* Skip-link */
+  .skip-link{position:absolute;top:-40px;left:1rem;background:#16a34a;color:#fff;padding:.5rem 1rem;border-radius:.5rem;z-index:50;transition:top .3s}
+  .skip-link:focus{top:.75rem}
+  /* Bottom-nav reveal */
+  #bottomNav.hide{transform:translateY(100%);}
+  #bottomNav.show{transform:translateY(0);}
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-900 via-slate-900 to-black text-white antialiased">
+
+<!-- Skip to content -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Mobile Top Nav -->
+<header class="fixed inset-x-0 top-0 z-40 flex items-center justify-between px-4 py-3 backdrop-blur bg-white/5 border-b border-white/10 md:px-6">
+  <div class="flex items-center gap-2">
+    <div class="w-9 h-9 bg-gradient-to-br from-emerald-400 to-green-600 rounded-lg flex items-center justify-center shrink-0">
+      <i data-lucide="heart-pulse" class="w-4 h-4 text-white" aria-hidden="true"></i>
+    </div>
+    <span class="font-semibold tracking-tight">MedCore</span>
+  </div>
+  <button id="mobileToggle" aria-label="Toggle menu" class="p-2 rounded focus-visible:outline-none focus-visible:ring-2 ring-emerald-400">
+    <i data-lucide="menu" class="w-6 h-6"></i>
+  </button>
+</header>
+
+<!-- Mobile flyout -->
+<nav id="mobileMenu" class="fixed inset-0 z-30 hidden flex-col gap-6 p-6 bg-gray-950/90 backdrop-blur">
+  <button id="closeMenu" class="self-end p-2 rounded focus-visible:outline-none focus-visible:ring-2 ring-emerald-400">
+    <i data-lucide="x" class="w-6 h-6"></i>
+  </button>
+  <a href="#services"   class="text-xl font-medium hover:text-emerald-400">Services</a>
+  <a href="#specialists" class="text-xl font-medium hover:text-emerald-400">Specialists</a>
+  <a href="#research"    class="text-xl font-medium hover:text-emerald-400">Research</a>
+  <a href="#about"       class="text-xl font-medium hover:text-emerald-400">About</a>
+  <button class="mt-6 bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-xl font-medium">
+    Book Appointment
+  </button>
+</nav>
+
+<main id="main-content" class="pt-20 md:pt-28 px-4 space-y-24 max-w-5xl mx-auto">
+
+  <!-- Hero -->
+  <section class="flex flex-col gap-10 md:flex-row md:items-center">
+    <div class="flex-1">
+      <span class="inline-flex items-center gap-2 bg-emerald-600/10 text-emerald-300 px-3 py-1 rounded-full text-sm font-medium animate-pop" style="--d:100ms">
+        <i data-lucide="shield-check" class="w-4 h-4"></i> Certified Excellence
+      </span>
+      <h1 class="mt-6 text-4xl font-semibold tracking-tight leading-tight sm:text-5xl lg:text-6xl animate-slide" style="--d:200ms">
+        Next-Gen <span class="bg-gradient-to-br from-emerald-400 to-green-500 bg-clip-text text-transparent">Healthcare</span>
+      </h1>
+      <p class="mt-6 text-gray-300 max-w-md animate-slide" style="--d:300ms">
+        Modern, tech-powered medical solutions built for a fast-moving generation that values wellness, speed and transparency.
+      </p>
+      <div class="mt-8 flex items-center gap-3 animate-slide" style="--d:400ms">
+        <button class="bg-emerald-500 hover:bg-emerald-600 py-3 px-6 rounded-xl font-medium shadow-lg shadow-emerald-500/30">
+          Book Now
+        </button>
+        <button class="py-3 px-6 rounded-xl border border-white/20 hover:border-emerald-400 hover:bg-white/5 font-medium">
+          Learn More
+        </button>
+      </div>
+    </div>
+    <div class="relative flex-1 h-64 md:h-80 lg:h-96 animate-pop" style="--d:250ms">
+      <img src="https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=2160&q=80"
+           alt="young patient receiving care" class="absolute inset-0 w-full h-full object-cover rounded-3xl shadow-xl">
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="space-y-12">
+    <h2 class="text-2xl font-semibold tracking-tight">Popular Services</h2>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <article class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-emerald-400 transition group animate-pop">
+        <div class="w-11 h-11 mb-4 rounded-xl bg-emerald-500/10 flex items-center justify-center">
+          <i data-lucide="activity" class="w-5 h-5 text-emerald-300"></i>
+        </div>
+        <h3 class="font-medium mb-2">Digital Check-Ups</h3>
+        <p class="text-sm text-gray-400">Fast screenings through connected devices and instant results.</p>
+      </article>
+
+      <article class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-emerald-400 transition group animate-pop" style="--d:100ms">
+        <div class="w-11 h-11 mb-4 rounded-xl bg-indigo-500/10 flex items-center justify-center">
+          <i data-lucide="microscope" class="w-5 h-5 text-indigo-300"></i>
+        </div>
+        <h3 class="font-medium mb-2">AI Diagnostics</h3>
+        <p class="text-sm text-gray-400">Machine-learning powered analysis for accurate and quick diagnosis.</p>
+      </article>
+
+      <article class="p-6 rounded-3xl bg-white/5 border border-white/10 hover:border-emerald-400 transition group animate-pop" style="--d:200ms">
+        <div class="w-11 h-11 mb-4 rounded-xl bg-pink-500/10 flex items-center justify-center">
+          <i data-lucide="zap" class="w-5 h-5 text-pink-300"></i>
+        </div>
+        <h3 class="font-medium mb-2">24/7 Emergency</h3>
+        <p class="text-sm text-gray-400">Rapid response with live tracking and push notifications.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="space-y-8">
+    <h2 class="text-2xl font-semibold tracking-tight">Real Voices</h2>
+
+    <div class="space-y-6">
+      <figure class="flex items-start gap-4 bg-white/5 p-6 rounded-3xl border border-white/10 animate-slide">
+        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=120&h=120&fit=crop&crop=face"
+             alt="" class="w-12 h-12 rounded-full object-cover">
+        <blockquote class="flex-1">
+          <p class="text-gray-300 mb-2">“Instant booking, super-friendly staff and slick app updates. Love it!”</p>
+          <figcaption class="text-sm font-medium">Lana A. &mdash; Sports Injury</figcaption>
+        </blockquote>
+      </figure>
+      <figure class="flex items-start gap-4 bg-white/5 p-6 rounded-3xl border border-white/10 animate-slide" style="--d:150ms">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=120&h=120&fit=crop&crop=face"
+             alt="" class="w-12 h-12 rounded-full object-cover">
+        <blockquote class="flex-1">
+          <p class="text-gray-300 mb-2">“AI check-up caught my condition early. Total game changer.”</p>
+          <figcaption class="text-sm font-medium">Marco P. &mdash; Preventive Care</figcaption>
+        </blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="text-center space-y-6 animate-pop" style="--d:100ms">
+    <h2 class="text-3xl font-semibold tracking-tight">Upgrade Your Health Journey</h2>
+    <p class="text-gray-300 max-w-sm mx-auto">Zero paperwork, instant updates and human-first care.</p>
+    <button class="bg-gradient-to-br from-emerald-400 to-green-500 hover:to-green-600 py-4 px-8 rounded-full font-medium shadow-lg shadow-emerald-500/30">
+      Get Started
+    </button>
+  </section>
+
+</main>
+
+<!-- Bottom Mobile Nav -->
+<nav id="bottomNav" class="fixed bottom-0 inset-x-0 z-40 bg-gray-950/90 backdrop-blur border-t border-white/10 flex justify-around py-3 transition md:hidden">
+  <a href="#services" class="flex flex-col items-center text-xs gap-1">
+    <i data-lucide="activity" class="w-5 h-5"></i> Services
+  </a>
+  <a href="#specialists" class="flex flex-col items-center text-xs gap-1">
+    <i data-lucide="users" class="w-5 h-5"></i> Docs
+  </a>
+  <a href="#main-content" class="flex flex-col items-center text-xs gap-1">
+    <i data-lucide="home" class="w-5 h-5"></i> Home
+  </a>
+  <a href="#research" class="flex flex-col items-center text-xs gap-1">
+    <i data-lucide="flask-conical" class="w-5 h-5"></i> Lab
+  </a>
+  <a href="#about" class="flex flex-col items-center text-xs gap-1">
+    <i data-lucide="info" class="w-5 h-5"></i> About
+  </a>
+</nav>
+
+<script>
+  lucide.createIcons();
+
+  /* Mobile menu */
+  const toggle   = document.getElementById('mobileToggle');
+  const flyout   = document.getElementById('mobileMenu');
+  const closeBtn = document.getElementById('closeMenu');
+  toggle.addEventListener('click',()=>flyout.classList.remove('hidden'));
+  closeBtn.addEventListener('click',()=>flyout.classList.add('hidden'));
+
+  /* Bottom nav show / hide on scroll */
+  let lastY=0,nav=document.getElementById('bottomNav');
+  window.addEventListener('scroll',()=>{
+    const curr=window.scrollY;
+    nav.classList.toggle('show',curr<lastY||curr<100);
+    nav.classList.toggle('hide',curr>lastY&&curr>100);
+    lastY=curr;
+  });
+
+  /* Accessibility: focus trapping for mobile flyout */
+  flyout.addEventListener('keydown',e=>{
+    if(e.key==='Escape') flyout.classList.add('hidden');
+  });
+</script>
+</body>
+</html>
